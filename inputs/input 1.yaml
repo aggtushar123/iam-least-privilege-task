@@ -1,0 +1,143 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  invoice-export service (prod). GitHub Actions deploy role, artefact bucket
+  and the export Lambda. Stack is updated by hand by the platform team; the
+  pipeline only ships code to the function.
+
+# TODO(platform): tighten the deploy role once the backfill is done  -- 2026-08
+# TODO: bucket hardening ticket PLAT-412
+
+Parameters:
+  ServiceName:
+    Type: String
+    Default: invoice-export
+  GitHubOrg:
+    Type: String
+    Default: acme-platform
+    Description: Not used in the trust policy yet
+  GitHubRepo:
+    Type: String
+    Default: invoice-export-service
+    Description: Not used in the trust policy yet
+  CreateOIDCProvider:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+    Description: Set to false if the account already has the GitHub OIDC provider
+
+Conditions:
+  ShouldCreateOIDCProvider: !Equals [!Ref CreateOIDCProvider, "true"]
+
+Resources:
+  GitHubOIDCProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: ShouldCreateOIDCProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      ThumbprintList:
+        - 6938fd4d98bab03faadb97b34396831e3780aea1
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${ServiceName}-github-deploy"
+      Description: Assumed by GitHub Actions to deploy the service
+      MaxSessionDuration: 43200
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - ShouldCreateOIDCProvider
+                - !Ref GitHubOIDCProvider
+                - !Sub "arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringLike:
+                "token.actions.githubusercontent.com:sub": "repo:*"
+      Policies:
+        - PolicyName: deploy-admin
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: EverythingForNow
+                Effect: Allow
+                Action: "*"
+                Resource: "*"
+              - Sid: PassAnyRole
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: "*"
+
+  ArtifactBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${ServiceName}-artifacts-${AWS::AccountId}"
+      VersioningConfiguration:
+        Status: Enabled
+
+  FunctionExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${ServiceName}-lambda-exec"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  FunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ServiceName}"
+      RetentionInDays: 14
+
+  ExportFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: FunctionLogGroup
+    Properties:
+      FunctionName: !Ref ServiceName
+      Description: Exports invoices on demand. Code is shipped by the pipeline.
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !GetAtt FunctionExecutionRole.Arn
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          RELEASE: bootstrap
+      Code:
+        ZipFile: |
+          import json
+          import os
+
+
+          def handler(event, context):
+              return {
+                  "statusCode": 200,
+                  "body": json.dumps({"ok": True, "release": os.environ.get("RELEASE")}),
+              }
+
+  LiveAlias:
+    Type: AWS::Lambda::Alias
+    Properties:
+      FunctionName: !Ref ExportFunction
+      Name: live
+      FunctionVersion: $LATEST
+
+Outputs:
+  DeployRoleArn:
+    Value: !GetAtt DeployRole.Arn
+  ArtifactBucketName:
+    Value: !Ref ArtifactBucket
+  FunctionName:
+    Value: !Ref ExportFunction
+  LiveAliasArn:
+    Value: !Ref LiveAlias
