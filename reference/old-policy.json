@@ -1,17 +1,17 @@
 {
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "Everything",
-      "Effect": "Allow",
-      "Action": "*",
-      "Resource": "*"
-    },
-    {
-      "Sid": "PassAnyRole",
-      "Effect": "Allow",
-      "Action": "iam:PassRole",
-      "Resource": "*"
-    }
-  ]
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": "*",
+            "Resource": "*",
+            "Effect": "Allow",
+            "Sid": "EverythingForNow"
+        },
+        {
+            "Action": "iam:PassRole",
+            "Resource": "*",
+            "Effect": "Allow",
+            "Sid": "PassAnyRole"
+        }
+    ]
 }

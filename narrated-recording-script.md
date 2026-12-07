@@ -109,10 +109,11 @@ All in the task folder.
 - **Say:** "I'm clicking the Resources tab, the third tab under the stack
   name, and in the DeployRole row I'm clicking the Physical ID link, which
   opens the role in IAM. On the Permissions tab I'm expanding the inline
-  policy named deploy-admin. On line 7 I read Action star, and on line 8
-  Resource star. That is full administrative access, finding F-1. In the
-  second statement, on lines 13 and 14, I read iam PassRole on Resource
-  star, finding F-3."
+  policy named deploy-admin. In the first statement, named
+  EverythingForNow, on line 5 I read Action star, and on line 6 Resource
+  star. That is full administrative access, finding F-1. In the second
+  statement, named PassAnyRole, on lines 11 and 12, I read iam PassRole on
+  Resource star, finding F-3."
 - **Say the expertise point:** "PassRole on star matters on its own. With it
   and permission to update a function, the role can attach any role in the
   account to code it controls and run as that role. So removing the first
@@ -459,8 +460,8 @@ mapping."
   editor. I'm using this editor because it runs IAM's policy validation on
   whatever I paste. I will cancel at the end without creating anything,
   because CloudFormation must own the policy. First I'm pasting the two
-  statements of the old policy. On line 7 Action star, on line 8 Resource
-  star, and on lines 13 and 14 PassRole on Resource star. Under the editor,
+  statements of the old policy. On line 5 Action star, on line 6 Resource
+  star, and on lines 11 and 12 PassRole on Resource star. Under the editor,
   the Security tab shows the finding PassRole With Star In Resource."
 - **Do:** Cmd+A, paste `reference/simulator-policy.json`.
 - **Say, reading the lines:** "Now I'm replacing it with the draft built
