@@ -38,7 +38,7 @@ SELECT event_source,
        count_if(error_code <> '')                 AS errors
 FROM deploy_review.activity
 GROUP BY 1, 2
-ORDER BY calls DESC;
+ORDER BY calls DESC, event_name;
 
 
 -- ==== Step 1.11, Query B: who assumes the role ====
