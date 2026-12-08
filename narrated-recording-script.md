@@ -440,10 +440,13 @@ For every query: copy the block from `athena-queries.sql` in VS Code, click
 
 - **Do:** New Chrome tab >
   `https://policysim.aws.amazon.com/home/index.jsp#roles/invoice-export-github-deploy`.
-  Untick **AWS Organizations SCPs**.
+  An "AWS sign-ins" page appears first: click the **New Frontiers** card on
+  the left. Then untick **AWS Organizations SCPs**.
 - **Say:** "I'm opening a new tab at the right end of Chrome's tab bar and
   loading the IAM Policy Simulator for this role, to prove what the draft
-  allows before I apply it. In the Policies panel on the left I'm unticking
+  allows before I apply it. On the AWS sign-ins page I'm clicking the New
+  Frontiers card on the left, the session I'm already signed in to. In the
+  Policies panel on the left I'm unticking
   the AWS Organizations SCPs checkbox, because this account's organisation
   policy would otherwise mark every result denied and hide what the role's
   own policy does."
@@ -537,17 +540,18 @@ For every query: copy the block from `athena-queries.sql` in VS Code, click
   only main and pull_request and can only validate the template and read
   the stack."
 - **Do:** **Validate** > **Actions** > **Download template**.
-- **Say:** "I'm clicking Validate at the top right of the editor to check
-  the syntax before saving; it turns green and reads Valid. In the Actions
-  drop-down at the top right I'm choosing Download template, the second
-  item, to save this file as the first deliverable."
+- **Say:** "I'm clicking Validate at the top right of the page, to the left
+  of Save and continue, to check the syntax before saving; it turns green
+  and reads Valid. In the Actions drop-down at the top right of the editor
+  panel I'm choosing Download template, the second item, to save this file
+  as the first deliverable."
 
 ### 3.5 Create and read the change set
 
 - **Do:** **Save and continue** > **Confirm and continue** > scroll down >
   **Next** > **Next** > tick the acknowledgement > **Next** > scroll down >
   **Create changeset**.
-- **Say:** "I'm clicking Save and continue at the top right of the editor,
+- **Say:** "I'm clicking Save and continue at the top right of the page,
   then Confirm and continue in the dialog, which returns me to the change
   set wizard with the edited template attached. I'm clicking Next at the
   bottom right twice, keeping the parameters as they are. At the bottom of
