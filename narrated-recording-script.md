@@ -16,7 +16,7 @@ Target length: 50 minutes. Hard limit: 59:59.
 | Say WHY within 30 seconds | Give the reason before or as you act, never after the result. |
 | Under 59:59 | Steps were cut (see "What was cut"). Check the clock at the end of each task. |
 | Pause after clicks | After every click, count "one" silently before the next click, key or scroll. Moving the mouse is fine. |
-| No more than 10 shortcuts | Never press Cmd+A or Cmd+S. Use the **Clear** button in Athena, **Edit > Select All** in Chrome's menu bar, and **File > Save** in the editor. Cmd+C and Cmd+V are allowed. |
+| No more than 10 shortcuts | Never press Cmd+A or Cmd+S. Use **Edit > Select All** in Chrome's menu bar before every paste that replaces text, and **File > Save** in the editor. Do not rely on Athena's **Clear** button: in testing it left the old query text in the editor. Cmd+C and Cmd+V are allowed. |
 | No full screen | Never click the green button or press Ctrl+Cmd+F. Windows stay as tiled below. |
 | No window covering another | Only two windows, tiled side by side from before you press record. |
 | Epilogue | Speak the reflection in section 5 before you touch TaskRecorder. |
@@ -186,7 +186,9 @@ Do not say "I already have this written". Say where the text comes from:
 ### 1.8 Create the database and table
 
 For every query: copy the block from `athena-queries.sql` in VS Code, click
-**Clear** in Athena, click in the editor, paste, click **Run**.
+in the Athena editor, choose **Edit > Select All** in Chrome's menu bar,
+paste, click **Run**. Check the editor shows only the new query before you
+run it.
 
 - **Do:** Statement 1.
 - **Say:** "From my notes file athena-queries dot sql in the VS Code window
@@ -196,9 +198,10 @@ For every query: copy the block from `athena-queries.sql` in VS Code, click
   Run button below the editor on the left. The green bar under it reads
   Completed."
 - **Do:** Statement 2.
-- **Say:** "I'm clicking the Clear button below the editor, to the right of
-  Run and Explain, to empty it, then clicking in the editor and pasting the
-  second statement from the notes file. Its purpose is to lay a table over
+- **Say:** "I'm clicking in the query editor in the centre of the page,
+  choosing Select All from the Edit menu in Chrome's menu bar at the top of
+  the screen so the new text replaces the old, and pasting the second
+  statement from the notes file. Its purpose is to lay a table over
   the CSV without moving the data. Line 1 creates an external table named
   activity. Lines 2 to 12 declare eleven string columns matching the CSV
   header. Line 14 sets comma-delimited rows, line 16 points at the activity
@@ -208,10 +211,11 @@ For every query: copy the block from `athena-queries.sql` in VS Code, click
 
 ### 1.9 Query A: distinct actions
 
-- **Do:** Clear, paste Query A, Run, scroll to Results, **Download results
+- **Do:** Click in the editor, Edit > Select All, paste Query A, Run, scroll to Results, **Download results
   CSV**.
-- **Say:** "I'm clicking Clear below the editor and pasting Query A from the
-  notes file into the editor in the centre. Its purpose is to list every
+- **Say:** "I'm clicking in the query editor in the centre, choosing Select All
+  from Chrome's Edit menu at the top of the screen to replace the previous
+  query, and pasting Query A from the notes file. Its purpose is to list every
   distinct action the role performed, which becomes the base of the decision
   mapping. Line 3 counts calls. Line 4 counts distinct days, because the
   number of days tells me more than the raw count: a steady-state action
@@ -231,8 +235,9 @@ For every query: copy the block from `athena-queries.sql` in VS Code, click
 
 ### 1.10 Query B: who assumes the role
 
-- **Say:** "I'm clicking Clear below the editor and pasting Query B from the
-  notes file into the editor. Its purpose is to find which repositories
+- **Say:** "I'm clicking in the query editor in the centre, choosing Select All
+  from Chrome's Edit menu at the top of the screen to replace the previous
+  query, and pasting Query B from the notes file. Its purpose is to find which repositories
   actually assume the role, to test whether the wildcard trust has been
   used. Line 1 collapses every release tag into the pattern refs tags v
   star, so 26 tags count as one subject. Line 6 keeps only the
@@ -246,8 +251,9 @@ For every query: copy the block from `athena-queries.sql` in VS Code, click
 
 ### 1.11 Query C: which subject made which call
 
-- **Say:** "I'm clicking Clear below the editor and pasting Query C from the
-  notes file into the editor. Its purpose is to attribute every action to
+- **Say:** "I'm clicking in the query editor in the centre, choosing Select All
+  from Chrome's Edit menu at the top of the screen to replace the previous
+  query, and pasting Query C from the notes file. Its purpose is to attribute every action to
   the repository that made it, which fills the subjects column of the
   mapping. Lines 1 to 6 build a lookup from session ID to subject, and line
   9 joins every event to its session. I'm clicking Run below the editor on
@@ -260,8 +266,9 @@ For every query: copy the block from `athena-queries.sql` in VS Code, click
 
 ### 1.12 Query D: parameters of the write calls
 
-- **Say:** "I'm clicking Clear below the editor and pasting Query D from the
-  notes file into the editor. Its purpose is to read the request parameters
+- **Say:** "I'm clicking in the query editor in the centre, choosing Select All
+  from Chrome's Edit menu at the top of the screen to replace the previous
+  query, and pasting Query D from the notes file. Its purpose is to read the request parameters
   of the write calls, which show what resources the pipeline touches and
   which role it passes. Line 3 keeps every IAM call, lines 4 and 5 add the
   function create and update calls. I'm clicking Run below the editor on the
@@ -277,8 +284,9 @@ For every query: copy the block from `athena-queries.sql` in VS Code, click
 
 ### 1.13 Query E: errors
 
-- **Say:** "I'm clicking Clear below the editor and pasting Query E from the
-  notes file into the editor. Its purpose is to check whether denied calls
+- **Say:** "I'm clicking in the query editor in the centre, choosing Select All
+  from Chrome's Edit menu at the top of the screen to replace the previous
+  query, and pasting Query E from the notes file. Its purpose is to check whether denied calls
   could reveal missing permissions. Line 3 keeps only rows with an error
   code. I'm clicking Run below the editor on the left."
 - **Say on the result:** "Eight rows in the Results panel, none of them
