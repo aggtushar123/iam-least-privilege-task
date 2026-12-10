@@ -24,7 +24,7 @@ CREATE EXTERNAL TABLE deploy_review.activity (
 )
 ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
 STORED AS TEXTFILE
-LOCATION 's3://deploy-role-review-197285016381/activity/'
+LOCATION 's3://deploy-role-activity-197285016381/activity/'
 TBLPROPERTIES ('skip.header.line.count' = '1');
 
 

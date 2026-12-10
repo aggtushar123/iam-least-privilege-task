@@ -71,12 +71,12 @@ that a specific GitHub repo and branch is recommended), then Cancel.
 
 ## Phase 2. Load the activity into Athena
 
-**2.1 Bucket.** S3 > Create bucket `deploy-role-review-<account-id>`. Create
+**2.1 Bucket.** S3 > Create bucket `deploy-role-activity-<account-id>`. Create
 two folders, `activity/` and `athena-results/`. Upload `input 2.csv` into
 `activity/`.
 
 **2.2 Athena setup.** Athena > Query editor > Query settings > Manage > set the result
-location to `s3://deploy-role-review-<account-id>/athena-results/`.
+location to `s3://deploy-role-activity-<account-id>/athena-results/`.
 
 **2.3 Table.**
 
@@ -98,7 +98,7 @@ CREATE EXTERNAL TABLE deploy_review.activity (
 )
 ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
 STORED AS TEXTFILE
-LOCATION 's3://deploy-role-review-<account-id>/activity/'
+LOCATION 's3://deploy-role-activity-<account-id>/activity/'
 TBLPROPERTIES ('skip.header.line.count' = '1');
 ```
 

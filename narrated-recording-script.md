@@ -147,11 +147,11 @@ Do not say "I already have this written". Say where the text comes from:
 ### 1.6 Upload the activity file to S3
 
 - **Do:** Search bar > `S3` > **Create bucket** > name
-  `deploy-role-review-197285016381` > scroll down > **Create bucket**.
+  `deploy-role-activity-197285016381` > scroll down > **Create bucket**.
 - **Say:** "I'm clicking the search bar at the top centre, typing S3 and
   opening it. I'm clicking the dark Create bucket button at the top right of
   the buckets table. In the Bucket name field near the top of the form I'm
-  typing deploy-role-review followed by the account ID, a separate bucket so
+  typing deploy-role-activity followed by the account ID, a separate bucket so
   the analysis files never mix with the service's artefact bucket. I'm
   scrolling down and clicking Create bucket at the bottom right."
 - **Do:** Click the bucket name > **Create folder** > `activity` > **Create
@@ -173,7 +173,7 @@ Do not say "I already have this written". Say where the text comes from:
 ### 1.7 Athena result location
 
 - **Do:** Search bar > `Athena` > **Query settings** tab > **Manage** > type
-  `s3://deploy-role-review-197285016381/athena-results/` > **Save** >
+  `s3://deploy-role-activity-197285016381/athena-results/` > **Save** >
   **Editor** tab.
 - **Say:** "I'm opening Athena from the search bar at the top centre. In the
   tab row under the page title I'm clicking Query settings, the fourth tab,
